@@ -1,6 +1,6 @@
 # Maps and Yahoo Mail for Morphe
 
-[Download 0.2.23](https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.23/maps-android-auto-addon-0.2.23.mpp) · [Add Maps and Yahoo Mail to Morphe](https://morphe.software/add-source?github=PlasticBuild/PlasticBuild-Morphe-Patches) · [Source JSON](https://raw.githubusercontent.com/PlasticBuild/PlasticBuild-Morphe-Patches/main/patches-bundle.json)
+[Download 0.2.24](https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.24/maps-android-auto-addon-0.2.24.mpp) · [Add Maps and Yahoo Mail to Morphe](https://morphe.software/add-source?github=PlasticBuild/PlasticBuild-Morphe-Patches) · [Source JSON](https://raw.githubusercontent.com/PlasticBuild/PlasticBuild-Morphe-Patches/main/patches-bundle.json)
 
 > [!IMPORTANT]
 > **Using Android Auto with Google Maps?** We designed and tested this add-on alongside [bearinmindcat’s original Google Maps patches](https://github.com/bearinmindcat/morphe-patches). [Add bearinmindcat’s source to Morphe Manager](https://morphe.software/add-source?github=bearinmindcat/morphe-patches) and keep **Maps and Yahoo Mail** enabled too.
@@ -12,8 +12,10 @@
 During route guidance the nearest fresh warning replaces the locality badge while there is room on the map. It shows a description and distance. The add-on reads the companion’s existing warnings. It adds no alert feed, account, extra chime or incident reporting. The car badge is separate from map pins.
 
 1. Patch **Google Maps** with **Native navigation for any Android Auto host** and bearinmindcat 2.10.8’s **Waze alerts**. Include the companion’s **Customization screen**.
-2. Patch **Waze** with bearinmindcat’s **Share alerts with Maps**. Waze needs a signed-in session, location access and a GPS fix. Keep Waze running in the background or enable **Start Waze with Maps**. Waze can receive your location. You can leave Google Maps signed out.
+2. Patch **Waze** with bearinmindcat’s **Share alerts with Maps**. Turn sharing on in **De-Waze → Customization**. Waze needs location access and a GPS fix. The companion documents signed-in use. If you already get warnings as a guest, check the connection below before registering. Keep Waze running in the background or enable **Start Waze with Maps**. Waze can receive your location. You can leave Google Maps signed out.
 3. In Maps open **Waze & external data source**. Enable **Alerts from Waze** and **Chime for a Waze alert ahead**. The companion calculates nearby warnings only with this chime on. In **Waze alert types**, select **Police**, **Hazards**, **Speed cameras** or other categories you want. Only police is selected by default. **Drive with Waze** is a separate shortcut and is optional.
+
+**Checking guest use.** With De-Waze open, tap **Waze now** in the Maps settings above. A recent positive count shows that Maps received reports. A zero only confirms a reply, as De-Waze can return an empty list before receiving any reports. The add-on has no sign-in check. It can only show what the companion receives and selects as ahead. Guest mode still lets Waze process location data. In companion 2.10.8 the on-device broadcast contains report coordinates and descriptions and is not restricted to Maps. Other apps listening for it could receive those details.
 
 For camera warnings without Waze, select and turn on the companion’s **Speed cameras**. This downloads regional OpenStreetMap camera data and works independently of Waze types. Leave both providers off for no badge.
 
@@ -37,11 +39,11 @@ The 0.2.23 package updates the manifest, Android Auto extension and patch code f
 
 ## Phone search in Google Maps 26.44.06.1006895251
 
-**If Maps stopped opening after 0.2.20**, refresh the same source and repatch the original Maps package with 0.2.23. Keep the same app package name and signing key so you can install over the affected build. There is no need to open the crashing app or clear its data. Updating the source alone leaves the installed app unchanged.
+**If Maps stopped opening after 0.2.20**, refresh the same source and repatch the original Maps package with 0.2.24. Keep the same app package name and signing key so you can install over the affected build. There is no need to open the crashing app or clear its data. Updating the source alone leaves the installed app unchanged.
 
 The 0.2.20 phone patch overwrote a number that Maps needs for four screen measurements. Version 0.2.21 preserves that value and checks the surrounding instructions before making the change. The button stack and both UI switches are still available.
 
-1. Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.23**. Keep bearinmindcat’s source enabled. If you tried the standalone Maps Bottom Search source or a local beta, disable that copy first.
+1. Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.24**. Keep bearinmindcat’s source enabled. If you tried the standalone Maps Bottom Search source or a local beta, disable that copy first.
 2. Reopen the original Maps APKM in Expert mode. The **Maps and Yahoo Mail** tab now has seven Maps patches. Turn off **Selected patches only** using the funnel if needed.
 3. Check **Bottom search bar and shortcuts** alongside your usual patches. Keep bearinmindcat’s **Customization screen** selected for live settings. Repatch and install with your existing signing key.
 
@@ -56,9 +58,15 @@ The layout tests simulate both versions of the phone controls, including taps, r
 
 ## Yahoo Mail 26.49.3
 
-Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.23**. Select the original Yahoo Mail 26.49.3 package for your device, either build 2005680 (standalone) or 2005690 (split). Use this source alone for Yahoo Mail. Check **Hide gift guide banner** in your saved selection, then repatch and install. This hides both the large inbox banner and the green holiday gift guide below Wishlists and Storage in the sidebar. Keep the same signing key to retain local data.
+Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.24**. Select the original Yahoo Mail 26.49.3 package for your device, either build 2005680 (standalone) or 2005690 (split). Use this source alone for Yahoo Mail. Check **Hide gift guide banner** in your saved selection, then repatch and install. This hides both the large inbox banner and the green holiday gift guide below Wishlists and Storage in the sidebar. Keep the same signing key to retain local data.
 
-If you see 19 patches or a **Hide rating prompts** failure, long-press Yahoo Mail in **Apps**, open **Patch sources** and leave only **Maps and Yahoo Mail** selected for this app. Its 14 Yahoo patches include the four JoFSlash patches.
+If you see 19 patches or a **Hide rating prompts** failure, long-press Yahoo Mail in **Apps**, open **Patch sources** and leave only **Maps and Yahoo Mail** selected for this app. Its 15 Yahoo patches include the four JoFSlash patches.
+
+### Optional MicroG-RE for Yahoo Mail notifications
+
+In Morphe select **MicroG-RE for Yahoo Mail notifications** only if you have installed [MicroG-RE 8.0.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0) and enabled Cloud Messaging. This option is off by default. It redirects Firebase push registration and delivery to the Morphe package. It does not change Yahoo account sign-in, provide Google sign-in, or remove the Google network dependency of Firebase push. Keep **Block tracking** selected if you want Analytics and Crashlytics disabled.
+
+After repatching the original APK with the same signing key, open Yahoo Mail, allow notifications, and check for Yahoo Mail in microG Cloud Messaging. Test with a new message while the app is in the background. If microG is unavailable, push may stop. To restore the original provider, repatch with this option off.
 
 ### Mail tools
 
@@ -81,10 +89,11 @@ Reminders are scheduled on this device for the messages you pick. Android may de
 
 ### Testing and building
 
-Morphe Manager 2.12.0’s patching host (patcher 2.9.1 on a Linux JVM) applied all 14 patches to both builds, including the split package merge. The checks below cover the modified code and local logic. Signed-in device testing is pending.
+Morphe Manager 2.12.0 applied the original 14 patches to both builds. Version 0.2.24 was tested with all 15 and with the notification option off on build 2005680. Build 2005690 has not been retested with microG. The checks below cover the modified code and local logic. Signed-in device testing is pending.
 
 - Run `bash tests/yahoo.sh ECJ_JAR ANDROID_ALL_JAR` using a runnable Android framework JAR for search, filter and reminder tests.
-- Run `java -cp morphe-desktop-all.jar tests/YahooInboxCheck.java 2005680 patched.apk next` on JDK 21 to check a patched APK. Supply its build code and your navigation choice (`inherit`, `folder`, `next` or `previous`). This test expects all 14 Yahoo patches.
+- Run `java -cp morphe-desktop-all.jar tests/YahooInboxCheck.java 2005680 patched.apk next` on JDK 21 to check a patched APK. Supply its build code and your navigation choice (`inherit`, `folder`, `next` or `previous`). This test expects the original 14 Yahoo patches.
+- Compare the two outputs using `java -cp morphe-desktop-all.jar tests/YahooPushCheck.java standard.apk microg.apk` and `python3 tests/yahoo_push.py standard.apk microg.apk microg-8.0.0.apk` (androguard).
 
 Build the combined bundle with Python 3 and curl using `python3 build_yahoo.py KOTLIN_LIB MORPHE_DESKTOP_JAR ANDROID_JAR ECJ_JAR D8_JAR`. Tested with Java 21, Kotlin 2.4.0, Android 14 framework, ECJ 3.40 and R8 8.7.18. The original build.sh builds Maps alone.
 
