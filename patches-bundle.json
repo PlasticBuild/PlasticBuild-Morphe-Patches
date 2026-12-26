@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T15:03:24",
-  "description": "Android Auto now follows bearinmindcat 2.10.8 selections and live switches for Drive with Waze, Home and Work (Offline saved places with Home chip), and Current locality. Refresh both sources and repatch original Maps 26.44.06.1006895251 in Expert mode with Native navigation for any Android Auto host. Waze requires host support and uses the visible place name. Confirm the match. Phone search and Yahoo Mail are unchanged. In-car testing pending.",
-  "download_url": "https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.22/maps-android-auto-addon-0.2.22.mpp",
+  "created_at": "2026-12-26T15:18:55",
+  "description": "Android Auto shows the nearest active warning and distance during Maps guidance. Select Waze alerts in bearinmindcat 2.10.8, enable Alerts from Waze and Chime for a Waze alert ahead, and choose alert types. Waze needs Share alerts with Maps, sign-in and location. Optional Speed cameras works separately using OpenStreetMap. MicroG-RE 8.0.0 is optional. Refresh both sources and repatch original Maps 26.44.06.1006895251. In-car testing pending.",
+  "download_url": "https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.23/maps-android-auto-addon-0.2.23.mpp",
   "signature_download_url": "",
-  "version": "0.2.22"
+  "version": "0.2.23"
 }
