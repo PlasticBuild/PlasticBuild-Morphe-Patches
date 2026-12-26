@@ -29,12 +29,16 @@ final class CompanionActions {
     }
 
     private final Context context;
-    private final Method home, drive, locality;
+    private final Method home, drive, locality, alerts, chime, kinds, camera;
     private List<Target> offered=Collections.emptyList();
     private TextView badge;
 
     CompanionActions(Context c){
         context=c;
+        alerts=option("WazeAlerts","enabled");
+        chime=option("WazeAlerts","chime");
+        kinds=option("WazeAlerts","kinds");
+        camera=option("SpeedCameras","enabled");
         home=option("Shapes","homeChipEnabled");
         drive=option("Shapes","driveWithWazeEnabled");
         locality=option("Locality","enabled");
@@ -131,7 +135,7 @@ final class CompanionActions {
     }
     boolean refresh(View root,boolean guiding,Rect visibleArea){
         List<Target> next=read(root,guiding);
-        try{showLocality(root,guiding?localText():null,visibleArea);}
+        try{showLocality(root,guiding?guidanceText():null,visibleArea);}
         catch(RuntimeException|LinkageError ignored){removeBadge();}
         if(offered.size()==next.size()){
             boolean same=true;
@@ -140,6 +144,70 @@ final class CompanionActions {
         }
         offered=next;
         return true;
+    }
+    // Android Auto can start Maps without a phone Activity. In that case
+    // let the selected provider load its own settings once, as Shapes.wrap does.
+    void guidanceStarted(){
+        if(enabled(alerts) && enabled(chime))initialize("WazeAlerts");
+        if(enabled(camera))initialize("SpeedCameras");
+    }
+    private void initialize(String name){
+        try{
+            Class<?> provider=type(name);
+            if(Boolean.FALSE.equals(field(provider,null,"ON"))){
+                Method refresh=provider.getDeclaredMethod("refresh",Context.class);
+                refresh.setAccessible(true);
+                refresh.invoke(null,context);
+            }
+        }catch(Exception|LinkageError ignored){}
+    }
+
+    // Read the companion's existing ahead reports. Never bind Waze, start GPS,
+    // download camera data, or trigger a second sound from the car renderer.
+    private String guidanceText(){
+        String warning=warningText();
+        return warning!=null?warning:localText();
+    }
+    private String warningText(){
+        boolean waze=enabled(alerts) && enabled(chime);
+        boolean cameras=enabled(camera);
+        if(!waze && !cameras)return null;
+        try{
+            int mask=waze?(Integer)kinds.invoke(null,context):0;
+            String[] symbols=waze?(String[])field(type("WazeAlerts"),null,"KIND_EMOJI"):null;
+            Class<?> ahead=type("Ahead");
+            double nearest=Double.POSITIVE_INFINITY;
+            String report=null;
+            synchronized(ahead){
+                long now=android.os.SystemClock.elapsedRealtime();
+                long[] times=(long[])field(ahead,null,"at");
+                String[] icons=(String[])field(ahead,null,"emoji");
+                String[] labels=(String[])field(ahead,null,"label");
+                double[] distances=(double[])field(ahead,null,"meters");
+                for(int i=0;i<2;i++){
+                    if(times[i]<=0 || now<times[i] || now-times[i]>10000)continue;
+                    String icon=icons[i];
+                    if(icon==null || labels[i]==null || labels[i].trim().isEmpty())continue;
+                    if(i==0){
+                        if(!waze)continue;
+                        int kind=java.util.Arrays.asList(symbols).indexOf(icon);
+                        if(kind<0 || (mask & (1<<kind))==0)continue;
+                    }else if(!cameras || !("📷".equals(icon)||"🚦".equals(icon)||"🛑".equals(icon))){
+                        // SpeedCameras also shares this slot with plate readers.
+                        continue;
+                    }
+                    double d=distances[i];
+                    if(!Double.isFinite(d)||d<0||d>=nearest)continue;
+                    nearest=d;
+                    report=icon+" "+labels[i].replace('\n',' ').replace('\r',' ');
+                }
+            }
+            if(report==null)return null;
+            Method miles=type("PowerSaving").getDeclaredMethod("miles");
+            Method distance=ahead.getDeclaredMethod("distance",double.class,boolean.class);
+            miles.setAccessible(true);distance.setAccessible(true);
+            return report+"\n"+distance.invoke(null,nearest,miles.invoke(null));
+        }catch(Exception|LinkageError unavailable){return null;}
     }
     private String localText(){
         if(!enabled(locality))return null;

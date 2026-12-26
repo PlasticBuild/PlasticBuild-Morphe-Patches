@@ -18,9 +18,9 @@ jobs:
       - name: Publish verified combined patch bundle
         env:
           # Bump these together with the tested MPP. Never expose an unverified download to Manager.
-          VERSION: '0.2.22'
-          SHA256: '825d33b2b23bcb682b71848b74b8fdc147eedcbbb5904a037ff5f98791137aa7'
-          NOTES: 'Android Auto now follows bearinmindcat 2.10.8 selections and live switches for Drive with Waze, Home and Work (Offline saved places with Home chip), and Current locality. Refresh both sources and repatch original Maps 26.44.06.1006895251 in Expert mode with Native navigation for any Android Auto host. Waze requires host support and uses the visible place name. Confirm the match. Phone search and Yahoo Mail are unchanged. In-car testing pending.'
+          VERSION: '0.2.23'
+          SHA256: 'a2f22d05a30471682a2db4c8b9b10caa49be5453987f1a2dabbbc5b6add6daae'
+          NOTES: 'Android Auto shows the nearest active warning and distance during Maps guidance. Select Waze alerts in bearinmindcat 2.10.8, enable Alerts from Waze and Chime for a Waze alert ahead, and choose alert types. Waze needs Share alerts with Maps, sign-in and location. Optional Speed cameras works separately using OpenStreetMap. MicroG-RE 8.0.0 is optional. Refresh both sources and repatch original Maps 26.44.06.1006895251. In-car testing pending.'
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail

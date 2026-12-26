@@ -505,7 +505,10 @@ val nativeCarNavigationPatch = resourcePatch(
                 })
             val queries = elements("queries").firstOrNull() ?: doc.createElement("queries").also(root::appendChild)
             val hostPackages = setOf(ANDROID_AUTO) + authorizations.map { it.substringBefore('=') }
-            for (host in hostPackages) {
+            // Companion 2.10.8's location-only patch queries the legacy package.
+            // Allow discovery of MicroG-RE 8 too. This never authorizes a car host,
+            // changes a provider preference or opts Maps into account support.
+            for (host in hostPackages + "app.morphe.android.gms") {
                 if (elements("package").none { it.parentNode == queries && it.getAttribute("android:name") == host }) {
                     queries.appendChild(doc.createElement("package").apply {
                         setAttribute("android:name", host)

@@ -179,6 +179,7 @@ public final class ProjectionRenderer {
     void hostedNavigation(boolean active){
         if(hostedNavigation==active)return;
         hostedNavigation=active;
+        if(active)companion.guidanceStarted();
         DynamicZoom.navigation(active,CarSettings.levels(service));
         // Guidance running means the route preview is gone, even before the next frame says so.
         reportRoutePreview();
