@@ -64,6 +64,25 @@ public final class ProjectionRenderer {
     private final NativeCarContent content;
     private String contentQuery;
     private boolean hostedNavigation;
+    private final CompanionActions companion;
+    private Runnable actionsChanged=()->{};
+    void onActionsChanged(Runnable callback){actionsChanged=callback;}
+    List<CompanionActions.Target> actions(){return companion.actions();}
+    boolean current(CompanionActions.Target target){
+        return resumed && !closed && !failed && !keyboardRequested &&
+                companion.current(target,occupiedRoot,hostedNavigation);
+    }
+    private final Runnable syncActions=new Runnable(){
+        @Override public void run(){
+            if(!resumed || closed || failed)return;
+            try{
+                if(companion.refresh(occupiedRoot,hostedNavigation,visibleArea))actionsChanged.run();
+            }catch(RuntimeException|LinkageError ignored){
+                // An unavailable optional feature must never end a car session.
+            }
+            if(resumed && !closed && !failed)main.postDelayed(this,750);
+        }
+    };
     private final CarPanels panels=new CarPanels();
     private Runnable contentChanged = () -> {};
     private java.util.function.BiConsumer<CharSequence,Integer> toast=(text,duration)->{};
@@ -132,6 +151,7 @@ public final class ProjectionRenderer {
     }
     public ProjectionRenderer(Service service, int hostUid, Consumer<Throwable> onFailure) {
         this.service = service;
+        companion=new CompanionActions(service);
         this.onFailure = onFailure;
         uiStateLease = UI_STATES.acquire(hostUid);
         initialUiState = uiStateLease.restored;
@@ -177,11 +197,13 @@ public final class ProjectionRenderer {
         });
     }
     public void start() {}
-    public void resume() { resumed = true; guard(() -> { if (created) lifecycle(5); }); }
-    public void pause() { resumed = false; guard(() -> { finishTouch(); if (created) lifecycle(3); }); }
-    public void stop() { resumed = false; guard(() -> { finishTouch(); if (created) lifecycle(2); }); }
+    public void resume() { resumed = true; main.removeCallbacks(syncActions); main.post(syncActions); guard(() -> { if (created) lifecycle(5); }); }
+    public void pause() { resumed = false; main.removeCallbacks(syncActions); guard(() -> { finishTouch(); if (created) lifecycle(3); }); }
+    public void stop() { resumed = false; main.removeCallbacks(syncActions); guard(() -> { finishTouch(); if (created) lifecycle(2); }); }
     public void close() {
         if (closed) return;
+        main.removeCallbacks(syncActions);
+        companion.clear();
         panels.dismiss();
         if(hostedNavigation)DynamicZoom.navigation(false,0);
         closed = true;

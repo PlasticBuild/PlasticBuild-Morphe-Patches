@@ -1,19 +1,33 @@
 # Maps and Yahoo Mail for Morphe
 
-[Download 0.2.21](https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.21/maps-android-auto-addon-0.2.21.mpp) · [Add Maps and Yahoo Mail to Morphe](https://morphe.software/add-source?github=PlasticBuild/PlasticBuild-Morphe-Patches) · [Source JSON](https://raw.githubusercontent.com/PlasticBuild/PlasticBuild-Morphe-Patches/main/patches-bundle.json)
+[Download 0.2.22](https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.22/maps-android-auto-addon-0.2.22.mpp) · [Add Maps and Yahoo Mail to Morphe](https://morphe.software/add-source?github=PlasticBuild/PlasticBuild-Morphe-Patches) · [Source JSON](https://raw.githubusercontent.com/PlasticBuild/PlasticBuild-Morphe-Patches/main/patches-bundle.json)
 
 > [!IMPORTANT]
 > **Using Android Auto with Google Maps?** We designed and tested this add-on alongside [bearinmindcat’s original Google Maps patches](https://github.com/bearinmindcat/morphe-patches). [Add bearinmindcat’s source to Morphe Manager](https://morphe.software/add-source?github=bearinmindcat/morphe-patches) and keep **Maps and Yahoo Mail** enabled too.
 >
 > In **Expert mode**, open the original Maps package and select patches from both sources in the same run. Include bearinmindcat’s **Customization screen** to access **Android Auto options** in Maps. Yahoo Mail users only need **Maps and Yahoo Mail**.
 
+## Optional Android Auto controls in 0.2.22
+
+Select **Native navigation for any Android Auto host** and the features you want from [bearinmindcat 2.10.8](https://github.com/bearinmindcat/morphe-patches/releases/tag/v2.10.8) in one Morphe run. The car uses the companion’s own settings. Omitting a feature disables it even if Maps kept an old preference. Turning a switch off hides its control and invalidates pending taps. There is no second enable switch in this add-on.
+
+| Companion selection | Phone setting | Android Auto |
+| --- | --- | --- |
+| Drive with Waze | Waze & external data source → Drive with Waze (on by default when patched) | On a place preview with a single title and Start action, tap the Waze shortcut. Requires Waze installed and enabled. |
+| Offline saved places in local mode | Customization → Misc Features → Home chip (off by default) | Browse the map to see Home and Work for saved locations with coordinates. Each starts Maps navigation. |
+| Current locality | Customization → Misc Features → Current locality (off by default) | During guidance, shows the companion’s locality text when available and space permits. The add-on makes no additional location requests. |
+
+The host controls action placement and whether it honors a Waze handoff. Tapping the shortcut sends the displayed place name through the car host as a search query. Check the destination in Waze, especially for chains with multiple locations. Only the listed features have car controls. Phone layout and import options stay on the phone.
+
+The 0.2.22 package keeps the 0.2.21 archive entries except for the version manifest and Android Auto extension. The phone search and Yahoo Mail extensions are unchanged.
+
 ## Phone search in Google Maps 26.44.06.1006895251
 
-**If Maps stopped opening after 0.2.20**, refresh the same source and repatch the original Maps package with 0.2.21. Keep the same app package name and signing key so you can install over the affected build. There is no need to open the crashing app or clear its data. Updating the source alone leaves the installed app unchanged.
+**If Maps stopped opening after 0.2.20**, refresh the same source and repatch the original Maps package with 0.2.22. Keep the same app package name and signing key so you can install over the affected build. There is no need to open the crashing app or clear its data. Updating the source alone leaves the installed app unchanged.
 
 The 0.2.20 phone patch overwrote a number that Maps needs for four screen measurements. Version 0.2.21 preserves that value and checks the surrounding instructions before making the change. The button stack and both UI switches are still available.
 
-1. Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.21**. Keep bearinmindcat’s source enabled. If you tried the standalone Maps Bottom Search source or a local beta, disable that copy first.
+1. Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.22**. Keep bearinmindcat’s source enabled. If you tried the standalone Maps Bottom Search source or a local beta, disable that copy first.
 2. Reopen the original Maps APKM in Expert mode. The **Maps and Yahoo Mail** tab now has seven Maps patches. Turn off **Selected patches only** using the funnel if needed.
 3. Check **Bottom search bar and shortcuts** alongside your usual patches. Keep bearinmindcat’s **Customization screen** selected for live settings. Repatch and install with your existing signing key.
 
@@ -22,13 +36,13 @@ Open **Customization → UI** in Maps. Both switches start on when you select th
 - **Bottom search bar** moves search and the shortcut row together. Turn it off to put them back at the top. Typing and results always use Maps’ normal top layout.
 - **Stack map buttons** groups the buttons on the lower right. From the bottom up, they are Directions, My Location, compass and Layers. Turn it off to restore the separate groups. Maps still decides when to show each button.
 
-These settings only affect the phone’s home map. The layout can return to the usual positions when a sheet or short window leaves too little room. Android Auto and Yahoo Mail are unchanged in 0.2.21.
+These settings only affect the phone’s home map. The layout can return to the usual positions when a sheet or short window leaves too little room. Android Auto and Yahoo Mail are unchanged in 0.2.22.
 
-The layout tests simulate both versions of the phone controls, including taps, repeated layout passes, keyboard visibility and folding. The DEX regression test checks the inputs of all four calculations in the patched Maps APK. It rejects 0.2.20 and passes on 0.2.21. Testing on a physical phone is pending.
+The layout tests simulate both versions of the phone controls, including taps, repeated layout passes, keyboard visibility and folding. The DEX regression test checks the inputs of all four calculations in the patched Maps APK. It rejects 0.2.20 and passes on 0.2.22. Testing on a physical phone is pending.
 
 ## Yahoo Mail 26.49.3
 
-Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.21**. Select the original Yahoo Mail 26.49.3 package for your device, either build 2005680 (standalone) or 2005690 (split). Use this source alone for Yahoo Mail. Check **Hide gift guide banner** in your saved selection, then repatch and install. This hides both the large inbox banner and the green holiday gift guide below Wishlists and Storage in the sidebar. Keep the same signing key to retain local data.
+Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.22**. Select the original Yahoo Mail 26.49.3 package for your device, either build 2005680 (standalone) or 2005690 (split). Use this source alone for Yahoo Mail. Check **Hide gift guide banner** in your saved selection, then repatch and install. This hides both the large inbox banner and the green holiday gift guide below Wishlists and Storage in the sidebar. Keep the same signing key to retain local data.
 
 If you see 19 patches or a **Hide rating prompts** failure, long-press Yahoo Mail in **Apps**, open **Patch sources** and leave only **Maps and Yahoo Mail** selected for this app. Its 14 Yahoo patches include the four JoFSlash patches.
 

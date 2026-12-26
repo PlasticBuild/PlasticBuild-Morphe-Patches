@@ -95,6 +95,9 @@ final class CarPanels {
             case 5:c.drawLines(new float[]{14,2,5,14,5,14,12,14,12,14,10,22,10,22,20,10,20,10,13,10,13,10,14,2},p);break;
             case 6:c.drawLines(new float[]{12,2,3,14,3,14,21,14,21,14,12,2,12,14,12,22,7,21,17,21},p);break;
             case 7:for(int x=5;x<=19;x+=7)c.drawCircle(x,12,1,p);break;
+            case 9:c.drawLines(new float[]{2,11,12,3,12,3,22,11,5,9,5,21,5,21,19,21,19,21,19,9},p);c.drawRect(10,14,14,21,p);break;
+            case 10:c.drawRoundRect(2,7,22,20,2,2,p);c.drawRect(9,3,15,7,p);c.drawLine(2,12,22,12,p);c.drawLine(12,12,12,14,p);break;
+            case 11:c.drawCircle(12,10,8,p);c.drawLines(new float[]{6,15,3,17,3,17,10,18,8,9,8,9,16,9,16,9},p);c.drawArc(8,9,16,14,15,150,false,p);c.drawCircle(9,20,1,p);c.drawCircle(16,20,1,p);break;
             default:c.drawLines(new float[]{4,12,20,12,4,12,11,5,4,12,11,19},p);
         }
     }

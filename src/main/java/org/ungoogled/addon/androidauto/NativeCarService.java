@@ -424,7 +424,10 @@ public final class NativeCarService extends Service {
             session.appHost=hostService(host,"app");
             session.navigationHost=hostService(host,"navigation");
             session.renderer = new ProjectionRenderer(this, session.uid, error -> failed(session, error));
-            // The host template only changes for keyboard input; Maps' native search rows may
+            session.renderer.onActionsChanged(()->{
+                if(session.keyboard==null && session.failure==null)invalidate(session);
+            });
+            // Maps' native search rows may
             // still change underneath an open host keyboard.
             session.renderer.setContentChangedListener(() -> { if (session.keyboard != null) invalidate(session); });
             session.renderer.setToastListener((text,duration)->{
@@ -575,17 +578,56 @@ public final class NativeCarService extends Service {
         }
     }
 
-    /**
-     * A plain map screen: Maps draws every control, card and panel itself, so the host gets no
-     * actions and no turn cards to duplicate them. The empty action strip is required by the
-     * navigation template; the map strip holds only the standard Pan action, without which hosts
-     * such as Google's Android Auto send no drags or pinches (on a touchscreen it is not drawn).
-     */
+    /** Keep the native map and pan strip. The host lays out optional companion actions. */
     private Bundle nativeTemplate(Session session) {
-        return CarProtocol.mapTemplate(new PanBinder(session));
+        Bundle map=CarProtocol.mapTemplate(new PanBinder(session));
+        if(session.renderer==null || session.navigating)return map;
+        try{
+            List<Bundle> buttons=new ArrayList<>();
+            for(CompanionActions.Target target:session.renderer.actions())
+                buttons.add(CarProtocol.placeAction(target,new PlaceBinder(session,target)));
+            if(!buttons.isEmpty())CarProtocol.placeStrip(map,buttons);
+        }catch(RuntimeException|LinkageError ignored){ /* keep the plain map */ }
+        return map;
     }
 
-    /** The host's pan mode; leaving it finishes any drag still being fed to Maps. */
+    private final class PlaceBinder extends Binder {
+        final Session session;
+        final CompanionActions.Target target;
+        PlaceBinder(Session s,CompanionActions.Target t){session=s;target=t;}
+        @Override protected boolean onTransact(int code, Parcel data, Parcel reply, int flags){
+            if(CarProtocol.basic("androidx.car.app.model.IOnClickListener",code,data,reply))return true;
+            if(code!=2)return false;
+            IBinder callback=data.readStrongBinder();
+            try{
+                requireSession(session);
+                dispatch(session,callback,false,()->{
+                    if(session.keyboard!=null || session.navigating || session.renderer==null ||
+                            !session.renderer.current(target))return;
+                    if(target.kind!=CompanionActions.Kind.WAZE){
+                        // Coordinates stay in the Maps renderer. The host receives the label only.
+                        LocalCarUiSession.launch(session.renderer,new Intent(Intent.ACTION_VIEW,
+                                android.net.Uri.parse("google.navigation:q="+target.destination)));
+                        return;
+                    }
+                    // ICarHost.startCarApp(Intent), AndroidX Car App 1.7. Only the
+                    // verified host receives the selected place after a fresh tap.
+                    Intent request=new Intent("androidx.car.app.action.NAVIGATE",
+                            android.net.Uri.parse("geo:0,0?q="+android.net.Uri.encode(target.destination).replace("%20","+")))
+                            .setPackage("com.waze");
+                    try{
+                        CarProtocol.send(session.host,"androidx.car.app.ICarHost",2,p->{
+                            p.writeInt(1);request.writeToParcel(p,0);
+                        });
+                    }catch(RemoteException|RuntimeException rejected){
+                        LocalCarUiSession.toast(session.renderer,"This host could not open Waze",1);
+                    }
+                });
+            }catch(Exception e){CarProtocol.complete(callback,null,e);}
+            return true;
+        }
+    }
+
     private final class PanBinder extends Binder {
         private static final String DESCRIPTOR = "androidx.car.app.navigation.model.IPanModeListener";
         private final Session session;

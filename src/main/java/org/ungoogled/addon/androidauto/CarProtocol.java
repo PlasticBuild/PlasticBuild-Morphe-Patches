@@ -297,6 +297,17 @@ final class CarProtocol {
         field(a,"mOnClickDelegate",click(callback));
         return a;
     }
+    static Bundle placeAction(CompanionActions.Target target,IBinder callback){
+        int icon=target.kind==CompanionActions.Kind.HOME?9:target.kind==CompanionActions.Kind.WORK?10:11;
+        Bundle button=shortcut(icon,callback);
+        field(button,"mTitle",text(target.title()));
+        return button;
+    }
+    static void placeStrip(Bundle wrapper,List<Bundle> buttons){
+        Bundle strip=object("androidx.car.app.model.ActionStrip");
+        field(strip,"mActions",list(buttons));
+        field(member(wrapper,"mTemplate"),"mActionStrip",strip);
+    }
     static void shortcuts(Bundle wrapper,IBinder parking,IBinder more){
         Bundle strip=object("androidx.car.app.model.ActionStrip");
         field(strip,"mActions",list(java.util.Arrays.asList(shortcut(0,parking),shortcut(7,more))));

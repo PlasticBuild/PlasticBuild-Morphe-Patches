@@ -18,9 +18,9 @@ jobs:
       - name: Publish verified combined patch bundle
         env:
           # Bump these together with the tested MPP. Never expose an unverified download to Manager.
-          VERSION: '0.2.21'
-          SHA256: '4b503565213cce072fab1122bd77d096885026402643a23c92ff17c6a2c8fd9a'
-          NOTES: 'Fixes a startup crash introduced by the phone layout patch in 0.2.20. In Morphe, refresh this source and repatch the original Maps 26.44.06.1006895251 with the same options and signing key. Install over the affected build. Both Customization → UI switches and the lower-right button stack remain available. Android Auto and Yahoo Mail are unchanged. Verified with Morphe and DEX regression tests. Physical phone testing is pending.'
+          VERSION: '0.2.22'
+          SHA256: '825d33b2b23bcb682b71848b74b8fdc147eedcbbb5904a037ff5f98791137aa7'
+          NOTES: 'Android Auto now follows bearinmindcat 2.10.8 selections and live switches for Drive with Waze, Home and Work (Offline saved places with Home chip), and Current locality. Refresh both sources and repatch original Maps 26.44.06.1006895251 in Expert mode with Native navigation for any Android Auto host. Waze requires host support and uses the visible place name. Confirm the match. Phone search and Yahoo Mail are unchanged. In-car testing pending.'
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
