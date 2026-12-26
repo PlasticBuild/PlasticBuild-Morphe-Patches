@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T08:50:53",
-  "description": "Fixes a startup crash introduced by the phone layout patch in 0.2.20. In Morphe, refresh this source and repatch the original Maps 26.44.06.1006895251 with the same options and signing key. Install over the affected build. Both Customization → UI switches and the lower-right button stack remain available. Android Auto and Yahoo Mail are unchanged. Verified with Morphe and DEX regression tests. Physical phone testing is pending.",
-  "download_url": "https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.21/maps-android-auto-addon-0.2.21.mpp",
+  "created_at": "2026-12-26T15:03:24",
+  "description": "Android Auto now follows bearinmindcat 2.10.8 selections and live switches for Drive with Waze, Home and Work (Offline saved places with Home chip), and Current locality. Refresh both sources and repatch original Maps 26.44.06.1006895251 in Expert mode with Native navigation for any Android Auto host. Waze requires host support and uses the visible place name. Confirm the match. Phone search and Yahoo Mail are unchanged. In-car testing pending.",
+  "download_url": "https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.22/maps-android-auto-addon-0.2.22.mpp",
   "signature_download_url": "",
-  "version": "0.2.21"
+  "version": "0.2.22"
 }
