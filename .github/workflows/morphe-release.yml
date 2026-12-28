@@ -18,9 +18,9 @@ jobs:
       - name: Publish verified combined patch bundle
         env:
           # Bump these together with the tested MPP. Never expose an unverified download to Manager.
-          VERSION: '0.2.24'
-          SHA256: '9d37f1ecb17d44a687a5d6d209a7218a2ba6fd25cc027d1e34eb5d58e075676c'
-          NOTES: 'Adds optional MicroG-RE for Yahoo Mail notifications. Enable only with MicroG-RE 8.0.0 and Cloud Messaging configured. Firebase still uses Google infrastructure. Yahoo account sign-in and Maps are unchanged. Tested patching Yahoo Mail 26.49.3 build 2005680 with the option on and off. Live delivery testing pending. See the README for De-Waze guest troubleshooting.'
+          VERSION: '0.2.25'
+          SHA256: 'c2fe7611550edf4bfe12354536671df6c105b4e094b17b239bd04f78df7d1cab'
+          NOTES: 'Fixes map credit text showing through the bottom search shortcuts on wide landscape screens. Refresh Maps and Yahoo Mail and repatch original Maps 26.44.06.1006895251 with Bottom search bar and shortcuts. No new switch is needed. Portrait, Android Auto and Yahoo Mail are unchanged. Tested with simulated rotation and Morphe patching. Physical foldable testing pending.'
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail

@@ -113,7 +113,8 @@ public final class BottomSearch implements ViewTreeObserver.OnPreDrawListener,
     private final ViewGroup root;
     private final SharedPreferences prefs;
     private final Shift bar, shortcuts, directions, location, tools;
-    private final View sheetHost, overlay, secondaryOverlay, footer, weather, nav;
+    private final View sheetHost, overlay, secondaryOverlay, footer, weather, nav, credit;
+    private float creditAlpha = -1f;
     private final ViewGroup controls;
     private boolean bottomSearch, stackButtons, stacked;
     private int nativePadding, appliedPadding = -1;
@@ -137,6 +138,7 @@ public final class BottomSearch implements ViewTreeObserver.OnPreDrawListener,
         footer = child(0x7f0b044f);
         tools = new Shift(child(0x7f0b024e));
         weather = tools.view == null ? null : tools.view.findViewById(0x7f0b0d60);
+        credit = child(0x7f0b05f4); // map_copyright_content
         nav = child(0x7f0b069e);
     }
 
@@ -215,7 +217,38 @@ public final class BottomSearch implements ViewTreeObserver.OnPreDrawListener,
         }
     }
 
+    private boolean overlapsCredit(View row, int x, int y) {
+        row.getLocationInWindow(position);
+        return x < position[0] + row.getWidth() && position[0] < x + credit.getWidth()
+                && y < position[1] + row.getHeight() && position[1] < y + credit.getHeight();
+    }
+
+    // The native landscape credit stays at the bottom of the map. Keep its
+    // bounds intact so we can detect when it clears the translated row.
+    private void updateCredit(boolean moved) {
+        if (credit == null) return;
+        boolean covered = false;
+        if (moved && root.getWidth() > root.getHeight() && credit.isShown()
+                && credit.getWidth() > 0 && credit.getHeight() > 0
+                && bar.view.getTop() < shortcuts.view.getBottom()
+                && shortcuts.view.getTop() < bar.view.getBottom()) {
+            credit.getLocationInWindow(position);
+            int x = position[0], y = position[1];
+            covered = overlapsCredit(shortcuts.view, x, y) || overlapsCredit(bar.view, x, y);
+        }
+        if (covered) {
+            if (credit.getAlpha() > 0f) {
+                creditAlpha = credit.getAlpha();
+                credit.setAlpha(0f);
+            }
+        } else if (creditAlpha >= 0f) {
+            if (credit.getAlpha() == 0f) credit.setAlpha(creditAlpha);
+            creditAlpha = -1f;
+        }
+    }
+
     private void reset() {
+        updateCredit(false);
         bar.set(0);
         shortcuts.set(0);
         directions.set(0);
@@ -328,6 +361,7 @@ public final class BottomSearch implements ViewTreeObserver.OnPreDrawListener,
         location.set(loc ? lift : 0);
         shortcuts.set(chips ? delta : 0);
         bar.set(delta);
+        updateCredit(chips && delta != 0);
         return true;
     }
 

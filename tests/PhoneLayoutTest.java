@@ -33,6 +33,31 @@ class PhoneLayoutTest {
         assert root.hit(346,560)==directions && root.hit(350,498)==locate;
         assert root.hit(160,58)==null;
     }
+    static void unfolded(){
+        PhoneLayoutTest t=new PhoneLayoutTest();
+        ViewGroup r=t.root;
+        t.tabs.show=t.content.show=false;
+        r.w=1536;r.h=1152;r.insets.bottom=112;
+        t.bar.w=734;t.bar.h=68;t.bar.x=17;
+        t.chips.x=785;t.chips.y=42;t.chips.w=751;t.chips.h=52;
+        View credit=r.add(0x7f0b05f4,786,1001,312,22);
+        credit.alpha=.8f;
+        View other=r.add(99,786,1001,312,22);
+        t.home();
+        for(int i=0;i<120;i++)t.frame();
+        assert credit.alpha==0 && other.alpha==1 && t.chips.getY()==972;
+        credit.y=900;t.frame();assert credit.alpha==.8f;
+        credit.y=1001;t.frame();assert credit.alpha==0;
+        r.insets.ime=true;t.frame();assert credit.alpha==.8f;
+        r.insets.ime=false;t.frame();assert credit.alpha==0;
+        r.w=1152;r.h=1536;credit.y=1385;t.frame();assert credit.alpha==.8f;
+        r.w=1536;r.h=1152;credit.y=1001;t.frame();assert credit.alpha==0;
+        BottomSearch.searchToggle(r.getContext()).setChecked(false);t.frame();assert credit.alpha==.8f;
+        BottomSearch.searchToggle(r.getContext()).setChecked(true);t.frame();assert credit.alpha==0;
+        r.attach(false);assert credit.alpha==.8f;
+        r.attach(true);t.frame();assert credit.alpha==0;
+        BottomSearch.state(r,false);assert credit.alpha==.8f;
+    }
     void run(){
         home();down();
         for(int i=0;i<120;i++)frame();
@@ -323,6 +348,7 @@ class PhoneLayoutTest {
         assert "Proxy".equals(BottomSearch.sectionSummary("misc","Proxy"));
         assert BottomSearch.sectionSummary("hide",null)==null;
         new PhoneLayoutTest().run();
+        unfolded();
         feedback();
         modern();
         System.out.println("Passed phone, wide display, nested taps, editor, IME, results, sheet, independent switches, lifecycle, legacy stack, Compose state and padding");
@@ -354,7 +380,7 @@ class View {
     boolean isAttachedToWindow(){return attached;}
     boolean isShown(){return show && attached && (parent==null || parent.isShown());}
     int getHeight(){return h;}int getWidth(){return w;}int getTop(){return y;}int getBottom(){return y+h;}
-    int getId(){return id;}float getAlpha(){return 1;}
+    int getId(){return id;}float alpha=1;float getAlpha(){return alpha;}void setAlpha(float value){alpha=value;}
     float getTranslationY(){return translation;}void setTranslationY(float t){translation=t;}
     float getY(){return y+translation;}
     int leftPad,topPad,rightPad,bottomPad,paddingWrites;

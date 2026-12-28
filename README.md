@@ -1,6 +1,6 @@
 # Maps and Yahoo Mail for Morphe
 
-[Download 0.2.24](https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.24/maps-android-auto-addon-0.2.24.mpp) · [Add Maps and Yahoo Mail to Morphe](https://morphe.software/add-source?github=PlasticBuild/PlasticBuild-Morphe-Patches) · [Source JSON](https://raw.githubusercontent.com/PlasticBuild/PlasticBuild-Morphe-Patches/main/patches-bundle.json)
+[Download 0.2.25](https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.25/maps-android-auto-addon-0.2.25.mpp) · [Add Maps and Yahoo Mail to Morphe](https://morphe.software/add-source?github=PlasticBuild/PlasticBuild-Morphe-Patches) · [Source JSON](https://raw.githubusercontent.com/PlasticBuild/PlasticBuild-Morphe-Patches/main/patches-bundle.json)
 
 > [!IMPORTANT]
 > **Using Android Auto with Google Maps?** We designed and tested this add-on alongside [bearinmindcat’s original Google Maps patches](https://github.com/bearinmindcat/morphe-patches). [Add bearinmindcat’s source to Morphe Manager](https://morphe.software/add-source?github=bearinmindcat/morphe-patches) and keep **Maps and Yahoo Mail** enabled too.
@@ -39,11 +39,13 @@ The 0.2.23 package updates the manifest, Android Auto extension and patch code f
 
 ## Phone search in Google Maps 26.44.06.1006895251
 
-**If Maps stopped opening after 0.2.20**, refresh the same source and repatch the original Maps package with 0.2.24. Keep the same app package name and signing key so you can install over the affected build. There is no need to open the crashing app or clear its data. Updating the source alone leaves the installed app unchanged.
+**Unfolded landscape screens.** Version 0.2.25 hides the map credit while it overlaps the bottom search bar or the shortcuts beside it. The line returns when the overlap ends unless you also selected **Hide on-map copyright line**. Portrait layout and Android Auto are unchanged. This fix is part of **Bottom search bar and shortcuts**.
+
+**If Maps stopped opening after 0.2.20**, refresh the same source and repatch the original Maps package with 0.2.25. Keep the same app package name and signing key so you can install over the affected build. There is no need to open the crashing app or clear its data. Updating the source alone leaves the installed app unchanged.
 
 The 0.2.20 phone patch overwrote a number that Maps needs for four screen measurements. Version 0.2.21 preserves that value and checks the surrounding instructions before making the change. The button stack and both UI switches are still available.
 
-1. Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.24**. Keep bearinmindcat’s source enabled. If you tried the standalone Maps Bottom Search source or a local beta, disable that copy first.
+1. Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.25**. Keep bearinmindcat’s source enabled. If you tried the standalone Maps Bottom Search source or a local beta, disable that copy first.
 2. Reopen the original Maps APKM in Expert mode. The **Maps and Yahoo Mail** tab now has seven Maps patches. Turn off **Selected patches only** using the funnel if needed.
 3. Check **Bottom search bar and shortcuts** alongside your usual patches. Keep bearinmindcat’s **Customization screen** selected for live settings. Repatch and install with your existing signing key.
 
@@ -58,7 +60,7 @@ The layout tests simulate both versions of the phone controls, including taps, r
 
 ## Yahoo Mail 26.49.3
 
-Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.24**. Select the original Yahoo Mail 26.49.3 package for your device, either build 2005680 (standalone) or 2005690 (split). Use this source alone for Yahoo Mail. Check **Hide gift guide banner** in your saved selection, then repatch and install. This hides both the large inbox banner and the green holiday gift guide below Wishlists and Storage in the sidebar. Keep the same signing key to retain local data.
+Refresh **Maps and Yahoo Mail** in Morphe and check for **0.2.25**. Select the original Yahoo Mail 26.49.3 package for your device, either build 2005680 (standalone) or 2005690 (split). Use this source alone for Yahoo Mail. Check **Hide gift guide banner** in your saved selection, then repatch and install. This hides both the large inbox banner and the green holiday gift guide below Wishlists and Storage in the sidebar. Keep the same signing key to retain local data.
 
 If you see 19 patches or a **Hide rating prompts** failure, long-press Yahoo Mail in **Apps**, open **Patch sources** and leave only **Maps and Yahoo Mail** selected for this app. Its 15 Yahoo patches include the four JoFSlash patches.
 
