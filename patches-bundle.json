@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T15:27:09",
-  "description": "Adds optional MicroG-RE for Yahoo Mail notifications. Enable only with MicroG-RE 8.0.0 and Cloud Messaging configured. Firebase still uses Google infrastructure. Yahoo account sign-in and Maps are unchanged. Tested patching Yahoo Mail 26.49.3 build 2005680 with the option on and off. Live delivery testing pending. See the README for De-Waze guest troubleshooting.",
-  "download_url": "https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.24/maps-android-auto-addon-0.2.24.mpp",
+  "created_at": "2026-12-28T06:38:13",
+  "description": "Fixes map credit text showing through the bottom search shortcuts on wide landscape screens. Refresh Maps and Yahoo Mail and repatch original Maps 26.44.06.1006895251 with Bottom search bar and shortcuts. No new switch is needed. Portrait, Android Auto and Yahoo Mail are unchanged. Tested with simulated rotation and Morphe patching. Physical foldable testing pending.",
+  "download_url": "https://github.com/PlasticBuild/PlasticBuild-Morphe-Patches/releases/download/v0.2.25/maps-android-auto-addon-0.2.25.mpp",
   "signature_download_url": "",
-  "version": "0.2.24"
+  "version": "0.2.25"
 }
